@@ -1,0 +1,120 @@
+/* EventCard.css */
+
+.event-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  display: flex; flex-direction: column;
+}
+.event-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border2);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+.event-card.compact { border: none; background: transparent; box-shadow: none; }
+.event-card.compact:hover { transform: none; }
+
+/* ── Image wrapper ── */
+.ec-img-wrap {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.ec-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 0.5s ease;
+  position: absolute; inset: 0;
+}
+.ec-img-wrap img.loaded { opacity: 1; }
+
+/* Gradient overlay on top of AI image */
+.ec-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+
+/* Shimmer loader */
+.ec-img-shimmer {
+  position: absolute; inset: 0;
+  background: var(--surface2);
+  overflow: hidden;
+}
+.ec-img-shimmer-bar {
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+/* Fallback when no AI image */
+.ec-img-fallback {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.ec-dept-icon {
+  font-size: 56px;
+  opacity: 0.25;
+  filter: drop-shadow(0 0 20px rgba(255,255,255,0.2));
+}
+
+/* AI badge */
+.ec-ai-badge {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(255,215,0,0.18);
+  border: 1px solid rgba(255,215,0,0.4);
+  color: #ffd700;
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 20px;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(6px);
+}
+
+/* Department tag */
+.ec-img-badge { position: absolute; top: 12px; left: 12px; }
+
+/* ── Body ── */
+.ec-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+.ec-title { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.2; }
+.ec-desc  { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* Meta */
+.ec-meta { display: flex; flex-direction: column; gap: 5px; }
+.ec-meta-item {
+  display: flex; align-items: flex-start; gap: 7px;
+  font-size: 13px; color: var(--text2);
+}
+.ec-meta-item span { font-size: 14px; flex-shrink: 0; }
+
+/* Map */
+.ec-map {
+  height: 150px; border-radius: var(--r); overflow: hidden;
+  border: 1px solid var(--border);
+}
+.ec-map iframe { width: 100%; height: 100%; border: none; }
+
+/* Footer */
+.ec-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: auto; padding-top: 4px;
+}
+.ec-price {
+  font-size: 22px; font-weight: 800; font-family: var(--mono); color: var(--accent);
+}
+.ec-price span { font-size: 12px; color: var(--text2); font-weight: 400; font-family: var(--font); margin-left: 3px; }
+
+.ec-avail { display: flex; align-items: center; gap: 8px; }
+.avail-bar { width: 60px; height: 4px; background: var(--surface3); border-radius: 2px; overflow: hidden; }
+.avail-fill { height: 100%; border-radius: 2px; transition: width 0.5s ease; }
+.avail-fill.hi  { background: var(--green); }
+.avail-fill.med { background: var(--accent); }
+.avail-fill.low { background: var(--red); animation: pulse 1.5s infinite; }
+.avail-txt { font-size: 12px; font-weight: 700; }
+.avail-txt.hi  { color: var(--green); }
+.avail-txt.med { color: var(--accent); }
+.avail-txt.low { color: var(--red); }

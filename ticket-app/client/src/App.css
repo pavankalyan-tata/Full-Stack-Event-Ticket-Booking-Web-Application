@@ -1,0 +1,8 @@
+/* App.css */
+.app-loading {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px; color: var(--text2);
+  font-size: 14px;
+}
